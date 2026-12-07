@@ -644,11 +644,9 @@ from src.i18n import (
 
     format_duration
 
-
-
 )
 
-
+from localization.dynamic_translator import translate_content
 
 import importlib
 
@@ -6589,7 +6587,6 @@ def render_aura_chat_box(key_prefix: str = "main", height: int = 340):
         active_lang = chat_ctx.get("language", "en")
         raw_resp = ans.get("response", "Response unavailable.")
         if active_lang != "en":
-            from localization.dynamic_translator import translate_content
             raw_resp = translate_content(raw_resp, target_language=active_lang)
 
         st.session_state.aura_chat_history.append({
@@ -6601,7 +6598,6 @@ def render_aura_chat_box(key_prefix: str = "main", height: int = 340):
         # Set last response to speak aloud via SpeechSynthesis in Chatbot audio engine
         raw_to_speak = ans.get("spoken_response") or raw_resp
         if active_lang != "en":
-            from localization.dynamic_translator import translate_content
             raw_to_speak = translate_content(raw_to_speak, target_language=active_lang)
         clean_speech = _sanitize_speech_text(raw_to_speak, 280)
         st.session_state.aura_last_response_to_speak = clean_speech
@@ -12108,7 +12104,6 @@ def render_virtual_guide_experience(active_route_item=None, key_suffix=""):
             return joined[:max_chars].rstrip() + "..."
         return joined
 
-    from localization.dynamic_translator import translate_content
     cur_sb_l = st.session_state.get("app_language", "en")
     culture_summary = translate_content(_to_1_2_sentences(getattr(chapter, "cultural_heritage", "")), target_language=cur_sb_l)
     nature_summary = translate_content(_to_1_2_sentences(getattr(chapter, "geography_nature", "")), target_language=cur_sb_l)
